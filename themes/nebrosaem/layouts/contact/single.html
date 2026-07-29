@@ -1,0 +1,146 @@
+{{ define "main" }}
+
+<!-- Hero Header Intro -->
+<section class="bg-white border-b border-muted py-10 md:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-accent text-xs font-bold uppercase tracking-wider mb-3 border border-amber-200">
+                    Обратная связь
+                </span>
+                <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+                    Контактная информация
+                </h1>
+                <p class="text-secondary text-base max-w-2xl mt-2 leading-relaxed">
+                    Свяжитесь с нами по любым вопросам поисковой деятельности, подачи документов или сотрудничества.
+                </p>
+            </div>
+            <div class="flex-shrink-0">
+                <a href="/search/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-muted font-semibold text-sm text-white bg-accent hover:opacity-90 transition shadow-sm">
+                    <span>Подать анкету на поиск</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Contact Section -->
+<section class="py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-12 gap-8">
+            
+            <!-- Contact Info Cards (5 Cols) -->
+            <div class="md:col-span-5 space-y-6">
+                
+                <!-- Card 1: Address -->
+                <div class="bg-white p-6 rounded-lg border border-muted shadow-sm">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-md bg-amber-50 text-accent font-bold flex items-center justify-center flex-shrink-0">
+                            📍
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-primary text-base mb-1">Юридический адрес</h3>
+                            <p class="text-secondary text-sm leading-relaxed">
+                                ЛНР, Марковский район,<br>
+                                село Кабычевка, ул. Ленина, д. 166
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Leadership Contact -->
+                <div class="bg-white p-6 rounded-lg border border-muted shadow-sm">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-md bg-amber-50 text-accent font-bold flex items-center justify-center flex-shrink-0">
+                            👤
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-primary text-base mb-1">Руководитель</h3>
+                            <p class="text-primary font-semibold text-sm">Тегаев Резван Муцарович</p>
+                            <p class="text-secondary text-xs mt-1">Приём граждан и координация поисковых работ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Working Hours & Schedule -->
+                <div class="bg-white p-6 rounded-lg border border-muted shadow-sm">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-md bg-amber-50 text-accent font-bold flex items-center justify-center flex-shrink-0">
+                            🕒
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-primary text-base mb-1">Режим работы</h3>
+                            <p class="text-secondary text-sm">Пн — Пт: 09:00 — 18:00</p>
+                            <p class="text-secondary text-xs mt-1">Онлайн-заявки на поиск принимаются круглосуточно.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quick Message Form (7 Cols) -->
+            <div class="md:col-span-7">
+                <div class="bg-white p-6 sm:p-8 rounded-lg border border-muted shadow-sm relative overflow-hidden">
+                    <h2 class="font-heading text-xl font-bold text-primary mb-2">Написать нам сообщение</h2>
+                    <p class="text-secondary text-sm mb-6">
+                        Если у вас есть общий вопрос или предложение, ознакомьтесь с информацией ниже. По вопросам поиска военнослужащих используйте <a href="/search/" class="text-accent hover:underline font-semibold">специальную анкету</a>.
+                    </p>
+
+                    <!-- Alert Box 152-ФЗ -->
+                    <div class="mb-6 p-4 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed flex items-start gap-3">
+                        <span class="text-base flex-shrink-0">⚠️</span>
+                        <div>
+                            <strong class="font-bold block mb-1">Приём сообщений через форму временно приостановлен</strong>
+                            В соответствии с требованиям Федерального закона № 152-ФЗ «О персональных данных», онлайн-форма обратной связи отключена. Данный модуль не осуществляет сбор, запись, систематизацию, хранение и обработку персональных данных граждан.
+                        </div>
+                    </div>
+
+                    <form action="#" method="POST" class="space-y-4 opacity-50 pointer-events-none select-none" aria-disabled="true">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Ваше имя *</label>
+                                <input type="text" id="name" disabled class="w-full px-4 py-2.5 rounded-md border border-muted bg-gray-100 text-sm cursor-not-allowed">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Телефон для связи *</label>
+                                <input type="tel" id="phone" disabled class="w-full px-4 py-2.5 rounded-md border border-muted bg-gray-100 text-sm cursor-not-allowed" placeholder="+7 (___) ___-__-__">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Email (опционально)</label>
+                            <input type="email" id="email" disabled class="w-full px-4 py-2.5 rounded-md border border-muted bg-gray-100 text-sm cursor-not-allowed">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Сообщение *</label>
+                            <textarea id="message" rows="4" disabled class="w-full px-4 py-2.5 rounded-md border border-muted bg-gray-100 text-sm cursor-not-allowed" placeholder="Форма отключена в соответствии с 152-ФЗ..."></textarea>
+                        </div>
+
+                        <button type="button" disabled class="w-full py-3 px-6 rounded-md bg-gray-400 text-white font-semibold text-sm cursor-not-allowed shadow-none">
+                            Отправка недоступна (152-ФЗ)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Essential Bottom Section 2: Quick Search Assistance Callout -->
+<section class="py-12 bg-primary text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold mb-3">Нужна помощь в поиске военнослужащего?</h2>
+        <p class="text-secondary text-sm max-w-2xl mx-auto mb-6">
+            Если ваш родственник пропал без вести в зоне проведения СВО, заполните официальную анкету для начала поисковых мероприятий.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="/search/" class="px-6 py-3 rounded-md bg-accent text-white font-semibold text-sm hover:opacity-90 transition shadow-sm">
+                Подать заявление на поиск
+            </a>
+        </div>
+    </div>
+</section>
+
+{{ end }}

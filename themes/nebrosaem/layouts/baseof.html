@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    {{ partial "head.html" . }}
+</head>
+<body class="bg-background text-text font-body antialiased flex flex-col min-h-screen" x-data="{ mobileMenuOpen: false }">
+
+    <!-- Minimal Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-muted shadow-sm">
+        {{ partial "header.html" . }}
+    </header>
+
+    <main class="flex-grow">
+        {{ block "main" . }}{{ end }}
+    </main>
+
+    <!-- Essential Simple Footer -->
+    <footer class="bg-white border-t border-muted py-8 text-xs text-secondary">
+        {{ partial "footer.html" . }}
+    </footer>
+
+</body>
+</html>

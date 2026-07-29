@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="py-12 bg-background">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="font-heading text-3xl font-bold text-primary mb-6">{{ .Title }}</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {{ range .Pages }}
+        <article class="p-6 bg-white rounded-lg border border-muted shadow-sm">
+          <h2 class="font-heading text-xl font-bold text-primary mb-2">
+            <a href="{{ .RelPermalink }}" class="hover:text-accent transition">{{ .Title }}</a>
+          </h2>
+          <p class="text-secondary text-sm leading-relaxed">{{ .Summary }}</p>
+        </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,119 @@
+{{ define "main" }}
+<!-- Hero Header Intro -->
+<section class="bg-white border-b border-muted py-10 md:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-accent text-xs font-bold uppercase tracking-wider mb-3 border border-amber-200">
+            Лента событий
+        </span>
+        <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+            {{ .Title | default "Архив новостей и публикаций" }}
+        </h1>
+        {{ with .Description }}
+        <p class="text-secondary text-base max-w-2xl mx-auto mt-2 leading-relaxed">
+            {{ . }}
+        </p>
+        {{ end }}
+    </div>
+</section>
+
+<!-- Main News Feed -->
+<section class="py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        
+        {{ $paginator := .Paginate .Pages }}
+        {{ range $paginator.Pages }}
+            
+            <!-- Fetch Thumbnail Image from Page Resources -->
+            {{ $cover := .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}
+            {{ if not $cover }}
+                {{ $cover = .Resources.GetMatch "images/*.{jpg,jpeg,png,webp}" }}
+            {{ end }}
+
+            <!-- News Card Item -->
+            <article class="bg-white rounded-lg border border-muted p-6 hover:shadow-md transition">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
+                    
+                    <!-- Thumbnail Container -->
+                    <div class="md:col-span-1 aspect-video md:aspect-square overflow-hidden rounded-md bg-background border border-muted/50 flex items-center justify-center">
+                        {{ if $cover }}
+                            <!-- Resize image dynamically if image processing is enabled, or output relPermalink -->
+                            {{ $thumb := $cover.Filter (slice images.AutoOrient) }}
+                            <img src="{{ $thumb.RelPermalink }}" 
+                                 alt="{{ .Title }}" 
+                                 loading="lazy"
+                                 class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        {{ else }}
+                            <!-- Fallback Placeholder -->
+                            <div class="text-muted flex flex-col items-center justify-center gap-1 p-4 text-center">
+                                <svg class="w-8 h-8 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span class="text-[10px] uppercase tracking-wider font-semibold opacity-60">Нет фото</span>
+                            </div>
+                        {{ end }}
+                    </div>
+
+                    <!-- Content Details -->
+                    <div class="md:col-span-3 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center gap-3 text-xs text-secondary mb-3">
+                                {{ with .Params.categories }}
+                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-accent font-bold uppercase text-[10px]">
+                                        {{ index . 0 }}
+                                    </span>
+                                    <span>•</span>
+                                {{ end }}
+                                <time datetime="{{ .Date.Format "2006-01-02" }}">
+                                    {{ .Date.Format "02.01.2006" }}
+                                </time>
+                            </div>
+
+                            <h2 class="font-heading text-xl font-bold text-primary mb-3 hover:text-accent transition">
+                                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                            </h2>
+
+                            <p class="text-secondary text-sm leading-relaxed mb-4 line-clamp-3">
+                                {{ .Summary | plainify | truncate 180 }}
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t border-background pt-4 mt-auto">
+                            <span class="text-xs font-medium text-secondary">
+                                {{ .Params.author | default $.Site.Params.siteName }}
+                            </span>
+                            <a href="{{ .RelPermalink }}" class="text-xs font-bold text-accent hover:underline flex items-center gap-1">
+                                Читать полностью &rarr;
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </article>
+        {{ else }}
+            <p class="text-center text-secondary py-8">Публикаций пока нет.</p>
+        {{ end }}
+
+        <!-- Pagination Navigation -->
+        {{ if gt $paginator.TotalPages 1 }}
+        <nav class="flex items-center justify-center gap-2 pt-6">
+            {{ if $paginator.HasPrev }}
+                <a href="{{ $paginator.Prev.URL }}" class="px-3 py-1.5 rounded-md border border-muted bg-white text-primary hover:bg-background text-xs font-semibold">&larr; Back</a>
+            {{ end }}
+
+            {{ range $paginator.Pagers }}
+                {{ if eq . $paginator }}
+                    <span class="px-3 py-1.5 rounded-md bg-accent text-white font-bold text-xs">{{ .PageNumber }}</span>
+                {{ else }}
+                    <a href="{{ .URL }}" class="px-3 py-1.5 rounded-md border border-muted bg-white text-primary hover:bg-background text-xs font-semibold">{{ .PageNumber }}</a>
+                {{ end }}
+            {{ end }}
+
+            {{ if $paginator.HasNext }}
+                <a href="{{ $paginator.Next.URL }}" class="px-3 py-1.5 rounded-md border border-muted bg-white text-primary hover:bg-background text-xs font-semibold">Next &rarr;</a>
+            {{ end }}
+        </nav>
+        {{ end }}
+
+    </div>
+</section>
+{{ end }}

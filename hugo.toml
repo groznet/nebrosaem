@@ -1,0 +1,65 @@
+baseURL = "/"
+languageCode = "ru-ru"
+defaultContentLanguage = "ru"
+title = "СвоихНеБросаемЛНР"
+theme = "nebrosaem"
+
+enableRobotsTXT = true
+summaryLength = 70
+
+[pagination]
+    pagerSize = 10
+
+[params]
+    siteName = "СвоихНеБросаемЛНР"
+    siteDescription = "Официальный сайт Региональной патриотической общественной организации «Своих Не Бросаем ЛНР»."
+    titleLong = 'СвоихНеБросаемЛНР — Новости, публикации и оперативная информация'
+
+    email = "info@company.ru"
+    phone = "+7 930 073-99-53"
+    address = "ул. Ленина, д. 166, с. Кабычевка, ЛНР"
+
+    [[params.social]]
+        name = "Telegram"
+        url = "https://t.me/svoihnebrosaem"
+
+    [[params.social]]
+        name = "VK"
+        url = "https://vk.com/id1049936615"
+
+[menus]
+
+    [[menus.main]]
+    name = "Главная"
+    url = "/"
+    weight = 10
+
+    [[menus.main]]
+    name = "О нас"
+    url = "/about/"
+    weight = 20
+
+    [[menus.main]]
+    name = "Поиск пропавших"
+    url = "/search/"
+    weight = 30
+
+    [[menus.main]]
+    name = "Книга памяти"
+    url = "/memorial/"
+    weight = 40
+
+    [[menus.main]]
+    name = "Контакты"
+    url = "/contact/"
+    weight = 50
+
+[outputs]
+    home = ["HTML", "RSS"]
+
+[sitemap]
+    changefreq = "weekly"
+    priority = 0.5
+
+[permalinks]
+    news = "/news/:year/:month/:slug/"

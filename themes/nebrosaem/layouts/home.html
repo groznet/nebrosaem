@@ -1,0 +1,184 @@
+{{ define "main" }}
+
+<!-- Hero Header Intro -->
+<section class="bg-white border-b border-muted py-10 md:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-accent text-xs font-bold uppercase tracking-wider mb-3 border border-amber-200">
+                    Официальный блог и вести
+                </span>
+                <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+                    Своих Не Бросаем ЛНР
+                </h1>
+                <p class="text-secondary text-base max-w-2xl mt-2 leading-relaxed">
+                    Актуальная информация о поисковой работе, памятных мероприятиях и официальных новостях Региональной патриотической общественной организации.
+                </p>
+            </div>
+            <div class="flex-shrink-0">
+                <a href="/news/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-muted font-semibold text-sm text-primary bg-white hover:bg-background hover:text-accent transition shadow-sm">
+                    <span>Архив всех новостей</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Blog Section (Creative Editorial Layout) -->
+<section class="py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Get latest posts from news section -->
+        {{ $newsPages := where site.RegularPages "Section" "news" }}
+        
+        <!-- Main Featured Post (1st Latest News) -->
+        {{ range first 1 $newsPages }}
+            <!-- Fetch Cover Image from Page Resources -->
+            {{ $cover := .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}
+            {{ if not $cover }}
+                {{ $cover = .Resources.GetMatch "images/*.{jpg,jpeg,png,webp}" }}
+            {{ end }}
+
+            <article class="bg-white rounded-lg border border-muted shadow-sm overflow-hidden mb-12 hover:shadow-md transition">
+                <div class="grid md:grid-cols-12 gap-0">
+                    
+                    <!-- Content Block -->
+                    <div class="md:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 text-xs text-secondary mb-4">
+                                <span class="px-3 py-1 rounded-full bg-accent text-white font-bold uppercase text-[10px] tracking-wider">Главная новость</span>
+                                <span>•</span>
+                                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>
+                            </div>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary mb-4 hover:text-accent transition leading-tight">
+                                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                            </h2>
+                            <p class="text-secondary leading-relaxed mb-6 line-clamp-3">
+                                {{ .Summary | plainify | truncate 180 }}
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-background flex items-center justify-between">
+                            <span class="text-xs font-semibold text-secondary">{{ .Params.author | default site.Params.siteName }}</span>
+                            <a href="{{ .RelPermalink }}" class="text-sm font-bold text-accent hover:opacity-80 inline-flex items-center gap-1">
+                                Читать полностью &rarr;
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Media Block -->
+                    <div class="md:col-span-5 bg-background min-h-[260px] relative overflow-hidden flex items-center justify-center p-6 border-t md:border-t-0 md:border-l border-muted">
+                        {{ if $cover }}
+                            <img src="{{ $cover.RelPermalink }}" alt="{{ .Title }}" class="absolute inset-0 w-full h-full object-cover">
+                        {{ else }}
+                            <div class="absolute inset-0 bg-primary/10 flex items-center justify-center text-muted font-bold text-xs uppercase">Нет фото</div>
+                        {{ end }}
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent"></div>
+                        {{ with .Params.categories }}
+                            <span class="relative z-10 text-xs font-semibold text-white bg-primary/80 px-3 py-1.5 rounded-md backdrop-blur">
+                                {{ index . 0 }}
+                            </span>
+                        {{ end }}
+                    </div>
+
+                </div>
+            </article>
+        {{ end }}
+
+        <!-- Post Cards Grid (Next 3 Posts) -->
+        {{ $recentPosts := after 1 $newsPages | first 3 }}
+        {{ if $recentPosts }}
+        <div class="mb-12">
+            <div class="flex items-center justify-between border-b border-muted pb-4 mb-8">
+                <h3 class="font-heading text-xl font-bold text-primary">Свежие публикации</h3>
+                <a href="{{ "/news/" | relLangURL }}" class="text-sm font-semibold text-accent hover:underline">Смотреть весь архив &rarr;</a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                {{ range $recentPosts }}
+                <article class="bg-white rounded-md border border-muted p-6 flex flex-col justify-between hover:border-secondary transition shadow-sm">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-secondary mb-3">
+                            {{ with .Params.categories }}
+                                <span class="font-bold text-accent uppercase">{{ index . 0 }}</span>
+                                <span>•</span>
+                            {{ end }}
+                            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>
+                        </div>
+                        <h4 class="font-heading font-bold text-primary text-lg mb-3 hover:text-accent transition line-clamp-2">
+                            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                        </h4>
+                        <p class="text-secondary text-sm leading-relaxed mb-6 line-clamp-3">
+                            {{ .Summary | plainify | truncate 110 }}
+                        </p>
+                    </div>
+                    <a href="{{ .RelPermalink }}" class="text-xs font-bold text-primary hover:text-accent inline-flex items-center gap-1 border-t border-background pt-4">
+                        Читать дальше &rarr;
+                    </a>
+                </article>
+                {{ end }}
+            </div>
+        </div>
+        {{ end }}
+
+        <!-- Big Archive Link Banner -->
+        <div class="bg-white rounded-lg p-8 border border-muted text-center shadow-sm">
+            <h3 class="font-heading text-xl font-bold text-primary mb-2">Ищете более ранние публикации?</h3>
+            <p class="text-secondary text-sm mb-6 max-w-xl mx-auto">
+                Все прошлые новости, хроники поисковых экспедиций, официальные отчёты и объявления доступны в архиве новостей.
+            </p>
+            <a href="{{ "/news/" | relLangURL }}" class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-accent text-white font-semibold text-sm hover:opacity-90 transition shadow-sm">
+                📂 Открыть полный архив новостей
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Essential Bottom Section 1: About & Leadership Summary -->
+<section class="py-12 bg-white border-t border-muted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <span class="text-xs font-bold text-accent uppercase tracking-wider mb-2 block">Об организации</span>
+                <h2 class="font-heading text-2xl font-bold text-primary mb-4">РПОО «СвоихНеБросаемЛНР»</h2>
+                <p class="text-secondary text-sm leading-relaxed mb-4">
+                    Региональная патриотическая общественная организация города Луганска создана для эффективного поиска без вести пропавших защитников Отечества, увековечивания памяти погибших героев и воспитания патриотизма у молодежи.
+                </p>
+                <a href="/about/" class="text-sm font-bold text-accent hover:underline inline-flex items-center gap-1">
+                    Читать подробнее об организации &rarr;
+                </a>
+            </div>
+            <div class="bg-background border border-muted rounded-md p-6 flex items-center gap-4">
+                <div class="w-16 h-16 rounded-full bg-muted border border-secondary flex-shrink-0 overflow-hidden">
+                    <img src="/assets/images/ceo.jpg" alt="Тегаев Резван Муцарович" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <span class="text-xs text-secondary font-medium">Руководитель / Представитель</span>
+                    <h3 class="font-heading font-bold text-primary text-base">Тегаев Резван Муцарович</h3>
+                    <p class="text-xs text-secondary mt-1">Координация поисковых работ и взаимодействия с общественностью.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Essential Bottom Section 2: Quick Search Assistance Callout -->
+<section class="py-12 bg-primary text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold mb-3">Нужна помощь в поиске военнослужащего?</h2>
+        <p class="text-secondary text-sm max-w-2xl mx-auto mb-6">
+            Если ваш родственник пропал без вести в зоне проведения СВО, заполните официальную анкету для начала поисковых мероприятий.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="/search/" class="px-6 py-3 rounded-md bg-accent text-white font-semibold text-sm hover:opacity-90 transition shadow-sm">
+                Подать заявление на поиск
+            </a>
+            <a href="/contact/" class="px-6 py-3 rounded-md bg-transparent border border-secondary text-white font-semibold text-sm hover:bg-white/10 transition">
+                Связаться с нами
+            </a>
+        </div>
+    </div>
+</section>
+
+{{ end }}

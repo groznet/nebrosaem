@@ -1,0 +1,76 @@
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-3 group">
+            <img src="/assets/images/logo.png" alt="СвоихНеБросаемЛНР" class="w-16 h-16 object-contain group-hover:opacity-90 transition">
+            <div class="flex flex-col">
+                <span class="font-heading font-extrabold text-xl tracking-tight transition group-hover:opacity-90 flex flex-wrap gap-x-1.5">
+                    <span class="text-primary relative group/word">
+                        Своих
+                        <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover/word:translate-x-full transition-transform duration-700 pointer-events-none"></span>
+                    </span>
+                    <span class="text-secondary relative group/word">
+                        Не
+                        <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover/word:translate-x-full transition-transform duration-700 pointer-events-none"></span>
+                    </span>
+                    <span class="text-accent relative group/word">
+                        Бросаем
+                        <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover/word:translate-x-full transition-transform duration-700 pointer-events-none"></span>
+                    </span>
+                    <span class="text-primary relative group/word">
+                        ЛНР
+                        <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover/word:translate-x-full transition-transform duration-700 pointer-events-none"></span>
+                    </span>
+                </span>
+                <span class="text-xs font-medium text-secondary">г. Луганск</span>
+            </div>
+        </a>
+
+        <!-- Essential Desktop Navigation Menu -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold">
+        {{ range .Site.Menus.main }}
+            {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (eq $.RelPermalink .URL) }}
+            <a href="{{ .URL }}" class="{{ if $active }}text-accent{{ else }}text-primary{{ end }}">
+            {{ .Name }}
+            </a>
+        {{ end }}
+        </nav>
+
+        <!-- Action CTA -->
+        <div class="hidden md:flex items-center">
+            <a href="/search/" class="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-md bg-primary text-white hover:bg-accent transition shadow-sm">
+                Оставить заявку
+            </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center">
+            <button @click="mobileMenuOpen = !mobileMenuOpen" type="button" class="text-primary hover:text-accent p-2 rounded-md border border-muted">
+                <span class="sr-only">Меню</span>
+                <svg class="h-6 w-6" x-show="!mobileMenuOpen" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg class="h-6 w-6" x-show="mobileMenuOpen" fill="none" viewBox="0 0 24 24" stroke="currentColor" x-cloak>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Essential Mobile Navigation Menu (Instant toggle without x-transition) -->
+<div class="md:hidden border-t border-muted bg-white" id="mobile-menu" x-show="mobileMenuOpen" x-cloak>
+    <div class="px-4 py-4 space-y-2 text-base font-medium">
+        <a href="/" class="block px-3 py-2 rounded-md bg-background text-accent font-semibold">Главная</a>
+        <a href="/about/" class="block px-3 py-2 rounded-md text-primary hover:bg-background">О нас</a>
+        <a href="/search/" class="block px-3 py-2 rounded-md text-primary hover:bg-background">Поиск пропавших</a>
+        <a href="/memorial/" class="block px-3 py-2 rounded-md text-primary hover:bg-background">Книга памяти</a>
+        <a href="/contact/" class="block px-3 py-2 rounded-md text-primary hover:bg-background">Контакты</a>
+        <div class="pt-2">
+            <a href="/search/" class="block w-full text-center px-4 py-2.5 text-sm font-semibold rounded-md bg-accent text-white">
+                Подать заявку на поиск
+            </a>
+        </div>
+    </div>
+</div>

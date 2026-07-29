@@ -1,0 +1,170 @@
+{{ define "main" }}
+
+<!-- Hero Header Intro -->
+<section class="bg-white border-b border-muted py-10 md:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-accent text-xs font-bold uppercase tracking-wider mb-3 border border-amber-200">
+                    РПОО «СвоихНеБросаемЛНР»
+                </span>
+                <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+                    О нашей организации
+                </h1>
+                <p class="text-secondary text-base max-w-2xl mt-2 leading-relaxed">
+                    Региональная патриотическая общественная организация объединяет усилия для поиска без вести пропавших, помощи семьям и сохранения памяти о героях.
+                </p>
+            </div>
+            <div class="flex-shrink-0">
+                <a href="/search/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-muted font-semibold text-sm text-white bg-accent hover:opacity-90 transition shadow-sm">
+                    <span>Подать заявку на поиск</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main About Content -->
+<section class="py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Mission & Overview -->
+        <div class="grid md:grid-cols-12 gap-8 mb-16 items-center">
+            <div class="md:col-span-7 space-y-4">
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary">
+                    Наша миссия и цели
+                </h2>
+                <p class="text-secondary leading-relaxed flex items-start gap-4">
+                    <img src="/assets/images/logo.png" alt="СвоихНеБросаемЛНР" class="w-28 h-28 object-contain flex-shrink-0 mt-1">
+                    <span>
+                        Организация «СвоихНеБросаемЛНР» основана в городе Луганске с главной целью — оказание системной помощи в поиске военнослужащих, пропавших без вести при выполнении боевых задач в зоне проведения Специальной военной операции.
+                    </span>
+                </p>
+                <p class="text-secondary leading-relaxed">
+                    Мы осуществляем плотное взаимодействие с государственными органами, поисковыми отрядами, медицинскими учреждениями и родственниками воинов, формируя единую базу данных и координируя действия на всех этапах поиска.
+                </p>
+            </div>
+            <div class="md:col-span-5 bg-white p-6 rounded-lg border border-muted shadow-sm space-y-4">
+                <h3 class="font-heading font-bold text-lg text-primary border-b border-muted pb-3">Ключевые показатели</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-background rounded-md">
+                        <span class="block font-heading font-extrabold text-2xl text-accent">100+</span>
+                        <span class="text-xs text-secondary font-medium">Обращений в обработке</span>
+                    </div>
+                    <div class="p-4 bg-background rounded-md">
+                        <span class="block font-heading font-extrabold text-2xl text-primary">24/7</span>
+                        <span class="text-xs text-secondary font-medium">Приём заявок</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Directions -->
+        <div class="mb-16">
+            <div class="border-b border-muted pb-4 mb-8">
+                <h3 class="font-heading text-xl font-bold text-primary">Основные направления деятельности</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Direction 1 -->
+                <div class="bg-white rounded-md border border-muted p-6 flex flex-col justify-between hover:border-secondary transition shadow-sm">
+                    <div>
+                        <div class="w-10 h-10 rounded-md bg-amber-50 text-accent font-bold flex items-center justify-center mb-4">
+                            🔍
+                        </div>
+                        <h4 class="font-heading font-bold text-primary text-lg mb-3">
+                            Поисковая работа
+                        </h4>
+                        <p class="text-secondary text-sm leading-relaxed mb-4">
+                            Сбор, верификация и обработка анкет о пропавших без вести военнослужащих. Координация действий с профильными ведомствами.
+                        </p>
+                    </div>
+                    <a href="/search/" class="text-xs font-bold text-accent hover:underline inline-flex items-center gap-1 border-t border-background pt-4">
+                        Подать анкету &rarr;
+                    </a>
+                </div>
+
+                <!-- Direction 2 -->
+                <div class="bg-white rounded-md border border-muted p-6 flex flex-col justify-between hover:border-secondary transition shadow-sm">
+                    <div>
+                        <div class="w-10 h-10 rounded-md bg-amber-50 text-accent font-bold flex items-center justify-center mb-4">
+                            📖
+                        </div>
+                        <h4 class="font-heading font-bold text-primary text-lg mb-3">
+                            Книга Памяти
+                        </h4>
+                        <p class="text-secondary text-sm leading-relaxed mb-4">
+                            Увековечивание памяти погибших защитников Отечества, публикация биографических справок и архивных хроник.
+                        </p>
+                    </div>
+                    <a href="/memorial/" class="text-xs font-bold text-accent hover:underline inline-flex items-center gap-1 border-t border-background pt-4">
+                        Перейти в Книгу Памяти &rarr;
+                    </a>
+                </div>
+
+                <!-- Direction 3 -->
+                <div class="bg-white rounded-md border border-muted p-6 flex flex-col justify-between hover:border-secondary transition shadow-sm">
+                    <div>
+                        <div class="w-10 h-10 rounded-md bg-amber-50 text-accent font-bold flex items-center justify-center mb-4">
+                            🤝
+                        </div>
+                        <h4 class="font-heading font-bold text-primary text-lg mb-3">
+                            Патриотическая работа
+                        </h4>
+                        <p class="text-secondary text-sm leading-relaxed mb-4">
+                            Проведение уроков мужества, просветительских встреч с молодёжью и поддержка патриотических инициатив в ЛНР.
+                        </p>
+                    </div>
+                    <a href="/news/" class="text-xs font-bold text-accent hover:underline inline-flex items-center gap-1 border-t border-background pt-4">
+                        Новости мероприятий &rarr;
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Leadership Section -->
+        <div class="bg-white rounded-lg border border-muted p-8 shadow-sm">
+            <div class="border-b border-muted pb-4 mb-6">
+                <span class="text-xs font-bold text-accent uppercase tracking-wider block mb-1">Руководство</span>
+                <h3 class="font-heading text-xl font-bold text-primary">Руководитель организации</h3>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+                <div class="w-24 h-24 rounded-full bg-muted border border-secondary flex-shrink-0 overflow-hidden">
+                    <img src="/assets/images/ceo.jpg" alt="Тегаев Резван Муцарович" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-heading font-bold text-primary text-xl">Тегаев Резван Муцарович</h4>
+                    <p class="text-xs font-semibold text-accent uppercase tracking-wider">Представитель / Руководитель РПОО «СвоихНеБросаемЛНР»</p>
+                    <p class="text-secondary text-sm leading-relaxed max-w-3xl">
+                        Осуществляет общее руководство организацией, ведет координационную работу по приёму граждан, взаимодействию с общественностью и государственными органами Луганской Народной Республики.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Essential Bottom Section 2: Quick Search Assistance Callout -->
+<section class="py-12 bg-primary text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold mb-3">Нужна помощь в поиске военнослужащего?</h2>
+        <p class="text-secondary text-sm max-w-2xl mx-auto mb-6">
+            Если ваш родственник пропал без вести в зоне проведения СВО, заполните официальную анкету для начала поисковых мероприятий.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="/search/" class="px-6 py-3 rounded-md bg-accent text-white font-semibold text-sm hover:opacity-90 transition shadow-sm">
+                Подать заявление на поиск
+            </a>
+            <a href="/contact/" class="px-6 py-3 rounded-md bg-transparent border border-secondary text-white font-semibold text-sm hover:bg-white/10 transition">
+                Связаться с нами
+            </a>
+        </div>
+    </div>
+</section>
+
+{{ end }}

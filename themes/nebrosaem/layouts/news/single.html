@@ -1,0 +1,110 @@
+{{ define "main" }}
+
+<section class="py-12 bg-background">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Back Link -->
+        <div class="mb-8">
+            <a href="{{ "/news/" | relLangURL }}" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-secondary hover:text-accent transition">
+                &larr; Назад к новостям
+            </a>
+        </div>
+
+        <!-- Article Container -->
+        <article class="bg-white rounded-lg border border-muted shadow-sm overflow-hidden">
+            
+            <!-- Cover Image Lookup (Safe Fallbacks) -->
+            {{ $cover := .Resources.GetMatch "featured.{jpg,jpeg,png,webp}" }}
+            {{ if not $cover }}
+                {{ $cover = .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}
+            {{ end }}
+            {{ if not $cover }}
+                {{ $cover = .Resources.GetMatch "images/*.{jpg,jpeg,png,webp}" }}
+            {{ end }}
+
+            {{ with $cover }}
+            <div class="w-full h-64 sm:h-80 md:h-96 relative bg-primary/5">
+                <img src="{{ .RelPermalink }}" alt="{{ $.Title }}" class="w-full h-full object-cover">
+            </div>
+            {{ end }}
+
+            <!-- Article Header -->
+            <div class="p-6 sm:p-10 border-b border-muted">
+                <div class="flex flex-wrap items-center gap-4 text-xs text-secondary mb-4">
+                    {{ with .Params.categories }}
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-accent font-bold uppercase text-[10px]">
+                        📢 {{ index . 0 }}
+                    </span>
+                    {{ end }}
+                    <time datetime="{{ .Date.Format "2006-01-02" }}" class="flex items-center gap-1">
+                        📅 {{ .Date.Format "02.01.2006" }}
+                    </time>
+                    <span class="flex items-center gap-1">
+                        ✍️ {{ .Params.author | default .Site.Params.siteName }}
+                    </span>
+                </div>
+
+                <h1 class="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-primary leading-tight">
+                    {{ .Title }}
+                </h1>
+            </div>
+
+            <!-- Article Body Content -->
+            <div class="p-6 sm:p-10 text-primary text-sm sm:text-base prose max-w-none 
+                        prose-headings:font-heading prose-headings:text-primary 
+                        prose-a:text-accent prose-blockquote:border-accent 
+                        prose-blockquote:bg-background prose-blockquote:p-4 prose-blockquote:rounded-r-md">
+                {{ .Content }}
+            </div>
+
+            <!-- Image Gallery (Sorted by filename descending) -->
+            {{ $galleryImages := .Resources.Match "images/*.{jpg,jpeg,png,webp}" }}
+            {{ if $galleryImages }}
+                <div class="px-6 sm:px-10 pb-8 border-t border-muted/50 pt-8">
+                    <h3 class="font-heading font-bold text-lg text-primary mb-4">Фотогалерея</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        {{ range sort $galleryImages "Name" "desc" }}
+                        <a href="{{ .RelPermalink }}" target="_blank" class="block aspect-video overflow-hidden rounded-md border border-muted bg-background hover:opacity-90 transition">
+                            <img src="{{ .RelPermalink }}" alt="{{ $.Title }}" loading="lazy" class="w-full h-full object-cover">
+                        </a>
+                        {{ end }}
+                    </div>
+                </div>
+            {{ end }}
+
+            <!-- Article Footer / Author Block -->
+            <div class="p-6 sm:p-10 bg-background border-t border-muted flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img src="/assets/images/logo.png" alt="{{ .Site.Params.siteName }}" class="w-10 h-10 object-contain">
+                    <div>
+                        <div class="font-heading font-extrabold text-sm text-primary">РПОО «{{ .Site.Params.siteName }}»</div>
+                        <div class="text-xs text-secondary">г. Луганск</div>
+                    </div>
+                </div>
+
+                <a href="{{ "/contact/" | relLangURL }}" class="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-accent text-white font-bold text-xs hover:opacity-90 transition shadow-sm">
+                    Контакты приемной &rarr;
+                </a>
+            </div>
+
+        </article>
+
+    </div>
+</section>
+
+<!-- Callout Banner -->
+<section class="py-12 bg-primary text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold mb-3">Нужна помощь в поиске военнослужащего?</h2>
+        <p class="text-secondary text-sm max-w-2xl mx-auto mb-6">
+            Если ваш родственник пропал без вести в зоне проведения СВО, заполните официальную анкету для начала поисковых мероприятий.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="{{ "/search/" | relLangURL }}" class="px-6 py-3 rounded-md bg-accent text-white font-semibold text-sm hover:opacity-90 transition shadow-sm">
+                Подать заявление на поиск
+            </a>
+        </div>
+    </div>
+</section>
+
+{{ end }}

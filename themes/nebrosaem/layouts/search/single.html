@@ -1,0 +1,230 @@
+{{ define "main" }}
+
+<!-- Hero Header Intro -->
+<section class="bg-white border-b border-muted py-10 md:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-accent text-xs font-bold uppercase tracking-wider mb-3 border border-amber-200">
+                    Поисково-мониторинговая служба
+                </span>
+                <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+                    Подача заявления на поиск
+                </h1>
+                <p class="text-secondary text-base max-w-2xl mt-2 leading-relaxed">
+                    Заполните анкету максимально подробно. Чем точнее и полнее предоставленная информация, тем выше эффективность поисковых и мониторинговых мероприятий.
+                </p>
+            </div>
+            <div class="flex-shrink-0">
+                <a href="/news/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-muted font-semibold text-sm text-primary bg-white hover:bg-background hover:text-accent transition shadow-sm">
+                    <span>Порядок и правила поиска</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Form & Guidance Section -->
+<section class="py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left Column: Search Form (8 cols) -->
+            <div class="lg:col-span-8">
+                <div class="bg-white rounded-lg border border-muted shadow-sm p-6 sm:p-10 relative overflow-hidden">
+                    
+                    <!-- Alert Box 152-ФЗ -->
+                    <div class="mb-8 p-5 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm leading-relaxed flex items-start gap-3">
+                        <span class="text-xl flex-shrink-0">⚠️</span>
+                        <div>
+                            <strong class="font-bold block text-sm mb-1">Приём электронных заявлений временно приостановлен</strong>
+                            В соответствии с требованиям Федерального закона № 152-ФЗ «О персональных данных», онлайн-форма подачи заявлений на поиск военнослужащих отключена. Модуль не осуществляет сбор, обработку, запись и хранение персональных данных. Для подачи обращения обратитесь лично в приёмную организации.
+                        </div>
+                    </div>
+
+                    <!-- Disabled Form Block -->
+                    <form class="space-y-8 opacity-50 pointer-events-none select-none" aria-disabled="true">
+                        
+                        <!-- Section 1: Applicant Details -->
+                        <div>
+                            <div class="border-b border-muted pb-3 mb-6">
+                                <h2 class="font-heading text-lg font-bold text-primary flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-accent/10 text-accent text-xs flex items-center justify-center">1</span>
+                                    <span>Сведения о заявителе (родственнике)</span>
+                                </h2>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div class="sm:col-span-2">
+                                    <label for="applicant_name" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">ФИО заявителя полностью <span class="text-red-500">*</span></label>
+                                    <input type="text" id="applicant_name" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed">
+                                </div>
+                                <div>
+                                    <label for="applicant_phone" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Контактный телефон <span class="text-red-500">*</span></label>
+                                    <input type="tel" id="applicant_phone" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed" placeholder="+7 (959) 000-00-00">
+                                </div>
+                                <div>
+                                    <label for="applicant_relation" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Степень родства <span class="text-red-500">*</span></label>
+                                    <select id="applicant_relation" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed">
+                                        <option value="" disabled selected>Выберите вариант</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label for="applicant_email" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Электронная почта (при наличии)</label>
+                                    <input type="email" id="applicant_email" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Missing Person Details -->
+                        <div>
+                            <div class="border-b border-muted pb-3 mb-6">
+                                <h2 class="font-heading text-lg font-bold text-primary flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-accent/10 text-accent text-xs flex items-center justify-center">2</span>
+                                    <span>Данные разыскиваемого военнослужащего</span>
+                                </h2>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div class="sm:col-span-2">
+                                    <label for="target_name" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">ФИО военнослужащего полностью <span class="text-red-500">*</span></label>
+                                    <input type="text" id="target_name" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed">
+                                </div>
+                                <div>
+                                    <label for="target_dob" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Дата рождения <span class="text-red-500">*</span></label>
+                                    <input type="date" id="target_dob" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed">
+                                </div>
+                                <div>
+                                    <label for="target_callsign" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Позывной (при наличии)</label>
+                                    <input type="text" id="target_callsign" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed">
+                                </div>
+                                <div>
+                                    <label for="target_unit" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Номер в/ч / Подразделение</label>
+                                    <input type="text" id="target_unit" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed">
+                                </div>
+                                <div>
+                                    <label for="target_rank" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Звание / Должность</label>
+                                    <input type="text" id="target_rank" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed">
+                                </div>
+                                <div>
+                                    <label for="target_last_contact" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Дата последнего выхода на связь <span class="text-red-500">*</span></label>
+                                    <input type="date" id="target_last_contact" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed">
+                                </div>
+                                <div>
+                                    <label for="target_location" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Предполагаемый район / Направление</label>
+                                    <input type="text" id="target_location" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3: Extra Info & Special Marks -->
+                        <div>
+                            <div class="border-b border-muted pb-3 mb-6">
+                                <h2 class="font-heading text-lg font-bold text-primary flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-accent/10 text-accent text-xs flex items-center justify-center">3</span>
+                                    <span>Особые приметы и дополнительная информация</span>
+                                </h2>
+                            </div>
+                            <div class="space-y-5">
+                                <div>
+                                    <label for="target_marks" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Особые приметы (татуировки, шрамы, родинки, особенности зубов)</label>
+                                    <textarea id="target_marks" rows="3" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed" placeholder="Форма отключена в соответствии с 152-ФЗ..."></textarea>
+                                </div>
+                                <div>
+                                    <label for="target_details" class="block text-xs font-bold text-primary uppercase tracking-wider mb-2">Обстоятельства исчезновения и дополнительные сведения</label>
+                                    <textarea id="target_details" rows="4" disabled class="w-full px-4 py-2.5 rounded-md border border-muted text-sm bg-gray-100 cursor-not-allowed" placeholder="Сбор данных временно недоступен..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action -->
+                        <div class="pt-4 border-t border-muted">
+                            <button type="button" disabled class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-md bg-gray-400 text-white font-bold text-sm cursor-not-allowed shadow-none">
+                                Отправка недоступна (152-ФЗ)
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- Right Column: Instructions & Hotline Info (4 cols) -->
+            <div class="lg:col-span-4 space-y-6">
+
+                <!-- Information Block 1 -->
+                <div class="bg-white rounded-lg border border-muted p-6 shadow-sm">
+                    <h3 class="font-heading font-bold text-primary text-base mb-3 flex items-center gap-2">
+                        <span>📋</span>
+                        <span>Что требуется для личного обращения?</span>
+                    </h3>
+                    <ul class="text-xs text-secondary space-y-3 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <span class="text-accent font-bold">•</span>
+                            <span>Подготовить качественные фотографии военнослужащего (анфас, с четким видом лица).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-accent font-bold">•</span>
+                            <span>Иметь при себе документ, подтверждающий родство (свидетельство о рождении, браке).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-accent font-bold">•</span>
+                            <span>При наличии — образцы ДНК-материала прямых родственников (родители/дети).</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Information Block 2 -->
+                <div class="bg-primary text-white rounded-lg p-6 shadow-sm">
+                    <span class="text-[10px] font-bold text-accent uppercase tracking-wider block mb-1">Горячая линия</span>
+                    <h3 class="font-heading font-bold text-lg mb-3">Очное обращение</h3>
+                    <p class="text-xs text-secondary leading-relaxed mb-4">
+                        Для подачи письменного заявления и проведения консультации обратитесь напрямую в приемную организации в г. Луганск.
+                    </p>
+                    <a href="/contact/" class="inline-flex items-center justify-center w-full px-4 py-2.5 rounded-md border border-secondary text-xs font-bold text-white hover:bg-white/10 transition">
+                        Перейти в контакты &rarr;
+                    </a>
+                </div>
+
+                <!-- Information Block 3 -->
+                <div class="bg-white rounded-lg border border-muted p-6 shadow-sm">
+                    <h3 class="font-heading font-bold text-primary text-sm mb-2">Конфиденциальность</h3>
+                    <p class="text-xs text-secondary leading-relaxed">
+                        Все передаваемые лично сведения используются исключительно для поисковой деятельности и взаимодействия с уполномоченными ведомствами. Публикация личных данных без письменного согласия родственников не производится.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Essential Bottom Section: About & Leadership Summary -->
+<section class="py-12 bg-white border-t border-muted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <span class="text-xs font-bold text-accent uppercase tracking-wider mb-2 block">Об организации</span>
+                <h2 class="font-heading text-2xl font-bold text-primary mb-4">РПОО «СвоихНеБросаемЛНР»</h2>
+                <p class="text-secondary text-sm leading-relaxed mb-4">
+                    Региональная патриотическая общественная организация города Луганска создана для эффективного поиска без вести пропавших защитников Отечества, увековечивания памяти погибших героев и воспитания патриотизма у молодежи.
+                </p>
+                <a href="/about/" class="text-sm font-bold text-accent hover:underline inline-flex items-center gap-1">
+                    Читать подробнее об организации &rarr;
+                </a>
+            </div>
+            <div class="bg-background border border-muted rounded-md p-6 flex items-center gap-4">
+                <div class="w-16 h-16 rounded-full bg-muted border border-secondary flex-shrink-0 overflow-hidden">
+                    <img src="/assets/images/ceo.jpg" alt="Тегаев Резван Муцарович" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <span class="text-xs text-secondary font-medium">Руководитель / Представитель</span>
+                    <h3 class="font-heading font-bold text-primary text-base">Тегаев Резван Муцарович</h3>
+                    <p class="text-xs text-secondary mt-1">Координация поисковых работ и взаимодействия с общественностью.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{ end }}

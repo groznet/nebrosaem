@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СвоихНеБросаемЛНР — Новости, публикации и оперативная информация</title>
+    
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="СвоихНеБросаемЛНР — Новости и публикации">
+    <meta name="description" content="Официальный журнал и сводки РПОО «Своих Не Бросаем ЛНР» г. Луганск. Новости поисковых работ, мемориальные материалы и деятельность организации.">
+    <meta name="keywords" content="Своих Не Бросаем ЛНР, новости, поиск без вести пропавших, СВО, Луганск, увековечивание памяти">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Kerim @ GrozNet">
+    <link rel="canonical" href="https://своихнебросаемлнр.рф/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://своихнебросаемлнр.рф/">
+    <meta property="og:title" content="СвоихНеБросаемЛНР — Новости и публикации">
+    <meta property="og:description" content="Лента новостей и публикаций РПОО «СвоихНеБросаемЛНР».">
+    <meta property="og:image" content="https://своихнебросаемлнр.рф/assets/images/visuals/og-image.jpg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Scripts & Tailwind Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#1F2937',   // Main brand color
+              secondary: '#9CA3AF', // Neutral gray
+              accent: '#C59D5F',    // CTA / premium highlights
+              background: '#F9FAFB',
+              text: '#111827',
+              muted: '#D1D5DB',
+            },
+            fontFamily: {
+              heading: ['Montserrat', 'sans-serif'],
+              body: ['Inter', 'sans-serif'],
+              mono: ['Fira Code', 'monospace'],
+            },
+            borderRadius: { 
+              sm: '0.25rem', 
+              md: '0.5rem', 
+              lg: '1rem', 
+              full: '9999px' 
+            },
+          }
+        }
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body class="bg-background text-text font-body antialiased flex flex-col min-h-screen" x-data="{ mobileMenuOpen: false }">
+
+    <!-- Minimal Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-muted shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <a href="/" class="flex items-center gap-3 group">
+                    <img src="/assets/images/logo.png" alt="СвоихНеБросаемЛНР" class="w-16 h-16 object-contain group-hover:opacity-90 transition">
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-xl tracking-tight transition group-hover:opacity-90 flex flex-wrap gap-x-1.5">
+                            <span class="text-primary relative group/word">
+                                Своих
+                                <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover/word:translate-x-full transition-transform duration-700 pointer-events-none"></span>
+                            </span>
+                            <span class="text-secondary relative group/word">
+                                Не
+                                <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover/word:translate-x-full transition-transform duration-700 pointer-events-none"></span>
+                            </span>
+                            <span class="text-accent relative group/word">
+                                Бросаем
+                                <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover/word:translate-x-full transition-transform duration-700 pointer-events-none"></span>
+                            </span>
+                            <span class="text-primary relative group/word">
+                                ЛНР
+                                <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover/word:translate-x-full transition-transform duration-700 pointer-events-none"></span>
+                            </span>
+                        </span>
+                        <span class="text-xs font-medium text-secondary">г. Луганск</span>
+                    </div>
+                </a>
+
+                <!-- Essential Desktop Navigation Menu -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-primary">
+                    <a href="/" class="text-accent font-bold border-b-2 border-accent pb-0.5">Главная</a>
+                    <a href="/about/" class="hover:text-accent transition">О нас</a>
+                    <a href="/search/" class="hover:text-accent transition">Поиск пропавших</a>
+                    <a href="/memorial/" class="hover:text-accent transition">Книга памяти</a>
+                    <a href="/contact/" class="hover:text-accent transition">Контакты</a>
+                </nav>
+
+                <!-- Action CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="/search/" class="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-md bg-primary text-white hover:bg-accent transition shadow-sm">
+                        Оставить заявку
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" type="button" class="text-primary hover:text-accent p-2 rounded-md border border-muted">
+                        <span class="sr-only">Меню</span>
+                        <svg class="h-6 w-6" x-show="!mobileMenuOpen" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="h-6 w-6" x-show="mobileMenuOpen" fill="none" viewBox="0 0 24 24" stroke="currentColor" x-cloak>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Essential Mobile Navigation Menu (Instant toggle without x-transition) -->
+        <div class="md:hidden border-t border-muted bg-white" id="mobile-menu" x-show="mobileMenuOpen" x-cloak>
+            <div class="px-4 py-4 space-y-2 text-base font-medium">
+                <a href="/" class="block px-3 py-2 rounded-md bg-background text-accent font-semibold">Главная</a>
+                <a href="/about/" class="block px-3 py-2 rounded-md text-primary hover:bg-background">О нас</a>
+                <a href="/search/" class="block px-3 py-2 rounded-md text-primary hover:bg-background">Поиск пропавших</a>
+                <a href="/memorial/" class="block px-3 py-2 rounded-md text-primary hover:bg-background">Книга памяти</a>
+                <a href="/contact/" class="block px-3 py-2 rounded-md text-primary hover:bg-background">Контакты</a>
+                <div class="pt-2">
+                    <a href="/search/" class="block w-full text-center px-4 py-2.5 text-sm font-semibold rounded-md bg-accent text-white">
+                        Подать заявку на поиск
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- Hero Header Intro -->
+        <section class="bg-white border-b border-muted py-10 md:py-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-accent text-xs font-bold uppercase tracking-wider mb-3 border border-amber-200">
+                            Официальный блог и вести
+                        </span>
+                        <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+                            Своих Не Бросаем ЛНР
+                        </h1>
+                        <p class="text-secondary text-base max-w-2xl mt-2 leading-relaxed">
+                            Актуальная информация о поисковой работе, памятных мероприятиях и официальных новостях Региональной патриотической общественной организации.
+                        </p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="/news/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-muted font-semibold text-sm text-primary bg-white hover:bg-background hover:text-accent transition shadow-sm">
+                            <span>Архив всех новостей</span>
+                            <span>&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Blog Section (Creative Editorial Layout) -->
+        <section class="py-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Main Featured Post -->
+                <article class="bg-white rounded-lg border border-muted shadow-sm overflow-hidden mb-12 hover:shadow-md transition">
+                    <div class="grid md:grid-cols-12 gap-0">
+                        <div class="md:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 text-xs text-secondary mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-accent text-white font-bold uppercase text-[10px] tracking-wider">Главная новость</span>
+                                    <span>•</span>
+                                    <time datetime="2026-04-20">20 Апреля 2026</time>
+                                </div>
+                                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary mb-4 hover:text-accent transition leading-tight">
+                                    <a href="/news/">Ход поисково-мониторинговых мероприятий и обработка обращений граждан</a>
+                                </h2>
+                                <p class="text-secondary leading-relaxed mb-6">
+                                    Региональная патриотическая общественная организация «СвоихНеБросаемЛНР» под руководством Тегаева Резвана Муцаровича подводит промежуточные итоги работы с заявлениями о поиске без вести пропавших защитников Отечества на территории ЛНР...
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-background flex items-center justify-between">
+                                <span class="text-xs font-semibold text-secondary">Пресс-служба РПОО</span>
+                                <a href="/news/" class="text-sm font-bold text-accent hover:opacity-80 inline-flex items-center gap-1">
+                                    Читать полностью &rarr;
+                                </a>
+                            </div>
+                        </div>
+                        <div class="md:col-span-5 bg-background min-h-[260px] relative overflow-hidden flex items-center justify-center p-6 border-t md:border-t-0 md:border-l border-muted">
+                            <img src="/assets/images/visuals/news-featured.jpg" alt="Поисковые работы" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent"></div>
+                            <span class="relative z-10 text-xs font-semibold text-white bg-primary/80 px-3 py-1.5 rounded-md backdrop-blur">
+                                Поисковая деятельность
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post Cards Grid -->
+                <div class="mb-12">
+                    <div class="flex items-center justify-between border-b border-muted pb-4 mb-8">
+                        <h3 class="font-heading text-xl font-bold text-primary">Свежие публикации</h3>
+                        <a href="/news/" class="text-sm font-semibold text-accent hover:underline">Смотреть весь архив &rarr;</a>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        
+                        <!-- Post Card 1 -->
+                        <article class="bg-white rounded-md border border-muted p-6 flex flex-col justify-between hover:border-secondary transition shadow-sm">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs text-secondary mb-3">
+                                    <span class="font-bold text-accent uppercase">Память</span>
+                                    <span>•</span>
+                                    <time>15 Апреля 2026</time>
+                                </div>
+                                <h4 class="font-heading font-bold text-primary text-lg mb-3 hover:text-accent transition">
+                                    <a href="/news/">Пополнение Книги Памяти погибших воинов</a>
+                                </h4>
+                                <p class="text-secondary text-sm leading-relaxed mb-6">
+                                    Опубликованы новые материалы, биографические справки и архивные данные о героях ЛНР.
+                                </p>
+                            </div>
+                            <a href="/memorial/" class="text-xs font-bold text-primary hover:text-accent inline-flex items-center gap-1 border-t border-background pt-4">
+                                Книга Памяти &rarr;
+                            </a>
+                        </article>
+
+                        <!-- Post Card 2 -->
+                        <article class="bg-white rounded-md border border-muted p-6 flex flex-col justify-between hover:border-secondary transition shadow-sm">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs text-secondary mb-3">
+                                    <span class="font-bold text-accent uppercase">Воспитание</span>
+                                    <span>•</span>
+                                    <time>08 Апреля 2026</time>
+                                </div>
+                                <h4 class="font-heading font-bold text-primary text-lg mb-3 hover:text-accent transition">
+                                    <a href="/news/">Патриотические встречи с молодёжью</a>
+                                </h4>
+                                <p class="text-secondary text-sm leading-relaxed mb-6">
+                                    Проведение просветительских мероприятий и уроков мужества для подрастающего поколения.
+                                </p>
+                            </div>
+                            <a href="/about/" class="text-xs font-bold text-primary hover:text-accent inline-flex items-center gap-1 border-t border-background pt-4">
+                                Подробнее об организации &rarr;
+                            </a>
+                        </article>
+
+                        <!-- Post Card 3 -->
+                        <article class="bg-white rounded-md border border-muted p-6 flex flex-col justify-between hover:border-secondary transition shadow-sm">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs text-secondary mb-3">
+                                    <span class="font-bold text-accent uppercase">Информирование</span>
+                                    <span>•</span>
+                                    <time>01 Апреля 2026</time>
+                                </div>
+                                <h4 class="font-heading font-bold text-primary text-lg mb-3 hover:text-accent transition">
+                                    <a href="/news/">Порядок подачи заявлений о поиске</a>
+                                </h4>
+                                <p class="text-secondary text-sm leading-relaxed mb-6">
+                                    Разъяснения для родственников военнослужащих по правильной подготовке документов и анкет.
+                                </p>
+                            </div>
+                            <a href="/search/" class="text-xs font-bold text-primary hover:text-accent inline-flex items-center gap-1 border-t border-background pt-4">
+                                Перейти к поведению поиска &rarr;
+                            </a>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- Big Archive Link Banner -->
+                <div class="bg-white rounded-lg p-8 border border-muted text-center shadow-sm">
+                    <h3 class="font-heading text-xl font-bold text-primary mb-2">Ищете более ранние публикации?</h3>
+                    <p class="text-secondary text-sm mb-6 max-w-xl mx-auto">
+                        Все прошлые новости, хроники поисковых экспедиций, официальные отчёты и объявления доступны в архиве новостей.
+                    </p>
+                    <a href="/news/" class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-accent text-white font-semibold text-sm hover:opacity-90 transition shadow-sm">
+                        📂 Открыть полный архив новостей (/news)
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Essential Bottom Section 1: About & Leadership Summary -->
+        <section class="py-12 bg-white border-t border-muted">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <span class="text-xs font-bold text-accent uppercase tracking-wider mb-2 block">Об организации</span>
+                        <h2 class="font-heading text-2xl font-bold text-primary mb-4">РПОО «СвоихНеБросаемЛНР»</h2>
+                        <p class="text-secondary text-sm leading-relaxed mb-4">
+                            Региональная патриотическая общественная организация города Луганска создана для эффективного поиска без вести пропавших защитников Отечества, увековечивания памяти погибших героев и воспитания патриотизма у молодежи.
+                        </p>
+                        <a href="/about/" class="text-sm font-bold text-accent hover:underline inline-flex items-center gap-1">
+                            Читать подробнее об организации &rarr;
+                        </a>
+                    </div>
+                    <div class="bg-background border border-muted rounded-md p-6 flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full bg-muted border border-secondary flex-shrink-0 overflow-hidden">
+                            <img src="/assets/images/ceo.jpg" alt="Тегаев Резван Муцарович" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <span class="text-xs text-secondary font-medium">Руководитель / Представитель</span>
+                            <h3 class="font-heading font-bold text-primary text-base">Тегаев Резван Муцарович</h3>
+                            <p class="text-xs text-secondary mt-1">Координация поисковых работ и взаимодействия с общественностью.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Essential Bottom Section 2: Quick Search Assistance Callout -->
+        <section class="py-12 bg-primary text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold mb-3">Нужна помощь в поиске военнослужащего?</h2>
+                <p class="text-secondary text-sm max-w-2xl mx-auto mb-6">
+                    Если ваш родственник пропал без вести в зоне проведения СВО, заполните официальную анкету для начала поисковых мероприятий.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="/search/" class="px-6 py-3 rounded-md bg-accent text-white font-semibold text-sm hover:opacity-90 transition shadow-sm">
+                        Подать заявление на поиск
+                    </a>
+                    <a href="/contact/" class="px-6 py-3 rounded-md bg-transparent border border-secondary text-white font-semibold text-sm hover:bg-white/10 transition">
+                        Связаться с нами
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Essential Simple Footer -->
+    <footer class="bg-white border-t border-muted py-8 text-xs text-secondary">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 border-b border-background pb-6 mb-6">
+                <div>
+                    <span class="font-heading font-bold text-primary text-sm">СвоихНеБросаемЛНР</span>
+                    <p class="text-secondary text-xs">ЛНР, село Кабычевка, ул. Ленина, д. 166</p>
+                </div>
+                <!-- Essential Links -->
+                <div class="flex flex-wrap gap-6 font-semibold text-primary">
+                    <a href="/about/" class="hover:text-accent">О нас</a>
+                    <a href="/search/" class="hover:text-accent">Поиск</a>
+                    <a href="/memorial/" class="hover:text-accent">Книга памяти</a>
+                    <a href="/news/" class="hover:text-accent">Новости</a>
+                    <a href="/contact/" class="hover:text-accent">Контакты</a>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row justify-between items-center text-secondary gap-2">
+                <p>&copy; РПОО «СвоихНеБросаемЛНР». Все права защищены.</p>
+                <p>Разработка: <a href="https://groznet.com" target="_blank" class="text-primary hover:text-accent font-medium">Kerim @ GrozNet</a></p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
