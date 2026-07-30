@@ -35,7 +35,10 @@
         <!-- Main Featured Post (1st Latest News) -->
         {{ range first 1 $newsPages }}
             <!-- Fetch Cover Image from Page Resources -->
-            {{ $cover := .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}
+            {{ $cover := .Resources.GetMatch "featured.*" }}
+            {{ if not $cover }}
+                {{ $cover = .Resources.GetMatch "*.{jpg,jpeg,png,webp}" }}
+            {{ end }}
             {{ if not $cover }}
                 {{ $cover = .Resources.GetMatch "images/*.{jpg,jpeg,png,webp}" }}
             {{ end }}
