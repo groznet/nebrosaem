@@ -5,6 +5,7 @@ title = 'День пожилого человека: праздник добра
 toc = false
 authorbox = false
 sidebar = true
+slug = 'post-11'
 +++
 ![](image-1.jpg)
 1 октября в России отмечается День пожилых людей.

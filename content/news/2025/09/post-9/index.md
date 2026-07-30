@@ -5,6 +5,7 @@ title = 'Экологическая Акция «Зелёная Россия»  
 toc = false
 authorbox = false
 sidebar = true
+slug = 'post-9'
 +++
 ![](image-1.jpg)
 ☘🌿🍀🌲🌳🌺

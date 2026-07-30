@@ -5,6 +5,7 @@ title = 'Встреча С Участниками СВО'
 toc = false
 authorbox = false
 sidebar = true
+slug = 'post-3'
 +++
 
 ![](image-1.jpg)

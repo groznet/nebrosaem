@@ -5,6 +5,7 @@ title = 'Иса Сардалов Руководитель Поискового �
 toc = false
 authorbox = false
 sidebar = true
+slug = 'post-2'
 +++
 
 ![](image-1.jpg)

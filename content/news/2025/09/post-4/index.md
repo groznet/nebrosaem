@@ -5,6 +5,7 @@ title = 'Рабочая Встреча С Титовой Е В'
 toc = false
 authorbox = false
 sidebar = true
+slug = 'post-4'
 +++
 
 ![](image-1.jpg)

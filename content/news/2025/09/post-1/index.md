@@ -5,6 +5,7 @@ title = "Мы это сделали!"
 toc = false
 authorbox = false
 sidebar = true
+slug = 'post-1'
 +++
 
 ![](image-1.jpg)

@@ -5,6 +5,7 @@ title = 'ЛУГАНСКИЙ НАРОДНЫЙ ПОИСКОВЫЙ ВОЕННО И�
 toc = false
 authorbox = false
 sidebar = true
+slug = 'post-6'
 +++
 
 ![](image-1.jpg)

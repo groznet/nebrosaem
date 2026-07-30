@@ -5,6 +5,7 @@ title = 'ОБСУДИЛИ ВАЖНУЮ ТЕМУ'
 toc = false
 authorbox = false
 sidebar = true
+slug = 'post-8'
 +++
 
 ![](image-1.jpg)

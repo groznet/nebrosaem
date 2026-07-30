@@ -5,6 +5,7 @@ title = 'Сегодня Встретились С Временно Исполн�
 toc = false
 authorbox = false
 sidebar = true
+slug = 'post-5'
 +++
 
 ![](image-1.jpg)
